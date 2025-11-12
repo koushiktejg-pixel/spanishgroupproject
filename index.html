@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡CELEBREMOS LAS FIESTAS! - Festival Booklet</title>
+    <style>
+        :root {
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-base: 8px;
+  --radius-lg: 12px;
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-20);
+}
+
+.booklet-container {
+    max-width: 900px;
+    width: 100%;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 600px;
+    padding: var(--space-32);
+    animation: fadeIn 0.5s ease-in;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    margin-bottom: var(--space-24);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.festival-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    margin: var(--space-16) 0;
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-12);
+    margin: var(--space-16) 0;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-lg);
+}
+
+.page-subtitle {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    margin-bottom: var(--space-16);
+    text-align: center;
+}
+
+.section-title {
+    font-size: var(--font-size-3xl);
+    font-weight: 600;
+    margin-bottom: var(--space-16);
+    border-bottom: 3px solid rgba(0,0,0,0.2);
+    padding-bottom: var(--space-8);
+}
+
+.festival-name {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-12);
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.3);
+    padding: var(--space-16);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-16);
+    border-left: 4px solid rgba(0,0,0,0.3);
+}
+
+.info-label {
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-8);
+    display: block;
+}
+
+.info-text {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    margin-bottom: var(--space-8);
+}
+
+.bilingual {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+}
+
+.english {
+    color: rgba(0,0,0,0.7);
+    font-style: italic;
+}
+
+ul {
+    margin-left: var(--space-20);
+    margin-bottom: var(--space-16);
+}
+
+li {
+    margin-bottom: var(--space-8);
+    line-height: 1.6;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-20) var(--space-32);
+    background: var(--color-surface);
+    border-top: 2px solid rgba(0,0,0,0.1);
+}
+
+.nav-button {
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    padding: var(--space-12) var(--space-24);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.nav-button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.nav-button:disabled {
+    background: var(--color-gray-300);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.page-counter {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Page-specific backgrounds */
+.page-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.page-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+.page-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: #1a1a1a; }
+.page-4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: #1a1a1a; }
+.page-5 { background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%); color: #1a1a1a; }
+.page-6 { background: linear-gradient(135deg, #ee5a6f 0%, #f29263 100%); color: white; }
+.page-7 { background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%); color: white; }
+.page-8 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #1a1a1a; }
+.page-9 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #1a1a1a; }
+.page-10 { background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); color: white; }
+.page-11 { background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); color: #1a1a1a; }
+.page-12 { background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%); color: #1a1a1a; }
+.page-13 { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); color: #1a1a1a; }
+.page-14 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+.page-15 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #1a1a1a; }
+.page-16 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #1a1a1a; }
+.page-17 { background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); color: #1a1a1a; }
+.page-18 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.page-19 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: #1a1a1a; }
+.page-15 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #1a1a1a; }
+
+.emoji {
+    font-size: var(--font-size-3xl);
+    margin-right: var(--space-8);
+}
+
+.intro-text {
+    font-size: var(--font-size-lg);
+    line-height: 1.8;
+    margin-bottom: var(--space-16);
+}
+
+.highlight-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--space-20);
+    border-radius: var(--radius-lg);
+    margin: var(--space-20) 0;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: var(--space-8);
+    }
+    
+    .page {
+        padding: var(--space-20);
+        min-height: 500px;
+    }
+    
+    .page-title {
+        font-size: var(--font-size-3xl);
+    }
+    
+    .navigation {
+        padding: var(--space-16);
+    }
+    
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .image-grid img {
+        height: 180px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="booklet-container">
+        <!-- Page 1: Cover -->
+        <div class="page page-1 active" data-page="1">
+            <div style="text-align: center; padding: 40px 20px;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🎉🎊🎭</div>
+                <h1 class="page-title" style="font-size: 48px; margin-bottom: 20px;">¡CELEBREMOS LAS FIESTAS!</h1>
+                <h2 class="page-subtitle" style="font-size: 36px; margin-bottom: 30px;">Let's Celebrate Festivals!</h2>
+                <div class="highlight-box">
+                    <p class="intro-text"><strong>Un viaje por las celebraciones más vibrantes de España, Latinoamérica y la cultura Guia</strong></p>
+                    <p class="intro-text english">A journey through the most vibrant celebrations of Spain, Latin America, and Guia culture</p>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px; background: rgba(255, 255, 255, 0.25);">
+                    <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">GROUP 7</h3>
+                    <div style="text-align: left; display: inline-block; font-size: 16px; line-height: 1.8;">
+                        <p style="margin: 4px 0;"><strong>1.</strong> Anwesha - RA2511003012265</p>
+                        <p style="margin: 4px 0;"><strong>2.</strong> Akash - RA2511026011056</p>
+                        <p style="margin: 4px 0;"><strong>3.</strong> Pravin - RA2511003012330</p>
+                        <p style="margin: 4px 0;"><strong>4.</strong> Om - RA2511003012342</p>
+                        <p style="margin: 4px 0;"><strong>5.</strong> Koushik - RA2511026010755</p>
+                    </div>
+                </div>
+                <div style="font-size: 48px; margin-top: 30px;">🌟✨💃🕺</div>
+            </div>
+        </div>
+
+        <!-- Page 2: Introduction -->
+        <div class="page page-2" data-page="2">
+            <h1 class="page-title">📖 Introducción / Introduction</h1>
+            <div class="intro-text">
+                <p><strong>Las fiestas y festivales son el corazón de la cultura hispana.</strong> Estas celebraciones nos conectan con nuestras raíces, honran tradiciones ancestrales y nos permiten expresar nuestra alegría colectiva.</p>
+                <p class="english">Festivals and celebrations are the heart of Hispanic culture. These celebrations connect us with our roots, honor ancestral traditions, and allow us to express our collective joy.</p>
+            </div>
+            <div class="highlight-box">
+                <h3 class="section-title" style="border-color: rgba(255,255,255,0.5); color: white;">🌍 ¿Qué descubriremos? / What will we discover?</h3>
+                <ul style="color: white; font-size: 16px;">
+                    <li><strong>Festivales Españoles:</strong> La Tomatina, Las Fallas, San Fermín, y más</li>
+                    <li class="english">Spanish Festivals: La Tomatina, Las Fallas, San Fermín, and more</li>
+                    <li><strong>Festivales Latinoamericanos:</strong> Día de Muertos, Carnavales, Inti Raymi</li>
+                    <li class="english">Latin American Festivals: Day of the Dead, Carnivals, Inti Raymi</li>
+                    <li><strong>Cultura Guia:</strong> Tradiciones únicas de Portugal</li>
+                    <li class="english">Guia Culture: Unique traditions from Portugal</li>
+                </ul>
+            </div>
+            <div class="info-box" style="margin-top: 20px;">
+                <span class="info-label" style="color: white;">✨ La Importancia / The Importance</span>
+                <p class="info-text" style="color: white;">Las fiestas preservan cultura, unen comunidades y celebran la vida a través de música, danza y tradiciones compartidas.</p>
+                <p class="info-text english" style="color: white;">Festivals preserve culture, unite communities, and celebrate life through music, dance, and shared traditions.</p>
+            </div>
+        </div>
+
+        <!-- Page 3: La Tomatina -->
+        <div class="page page-3" data-page="3">
+            <h1 class="section-title">🇪🇸 FESTIVALES DE ESPAÑA</h1>
+            <h2 class="festival-name">🍅 LA TOMATINA</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1755050641/pplx_project_search_images/aeee4ce2b296f11629faa17f29ce0c2ff57ad50d.png" alt="La Tomatina festival" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1756532395/pplx_project_search_images/2b17cf0de9c2985e4133f32b5fe6974b4fd6e1a3.png" alt="Participants at La Tomatina" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Buñol, Valencia | 📅 Last Wednesday of August</span>
+                <p class="info-text"><strong>¡La batalla de tomates más grande del mundo!</strong> Fundada en 1945, miles de personas se reúnen para lanzar tomates. Es una celebración de abundancia y verano. ¡Duración: 1 hora de puro caos tomatero!</p>
+                <p class="info-text english">The world's biggest tomato food fight! Founded in 1945, thousands gather to throw tomatoes. A celebration of abundance and summer. Duration: 1 hour of pure tomato chaos!</p>
+            </div>
+        </div>
+
+        <!-- Page 4: Las Fallas -->
+        <div class="page page-4" data-page="4">
+            <h2 class="festival-name">🔥 LAS FALLAS</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1755591254/pplx_project_search_images/8eff080bea7541da3f7cb63c59227219a99a365e.png" alt="Las Fallas burning sculptures" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1757138298/pplx_project_search_images/5d48cbc17f470e30f527bf1bbb7d4a45dc75376f.png" alt="Fire ceremony" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Valencia | 📅 March 15-19</span>
+                <p class="info-text"><strong>Antigua tradición de carpinteros honrando a San José.</strong> Enormes esculturas de papier-mâché son quemadas en espectacular ceremonia 'cremà'. Tres semanas de fuegos artificiales, desfiles y celebraciones.</p>
+                <p class="info-text english">Carpenters' ancient tradition honoring Saint Joseph. Huge papier-mâché sculptures burned in spectacular 'cremà' ceremony. Three weeks of fireworks, parades, and celebrations.</p>
+                <p class="info-text"><strong>¡El 'Ninot' principal puede alcanzar 80 pies de altura!</strong> / <span class="english">The main 'Ninot' can be up to 80 feet tall!</span></p>
+            </div>
+        </div>
+
+        <!-- Page 5: San Fermín -->
+        <div class="page page-5" data-page="5">
+            <h2 class="festival-name">🐂 SAN FERMÍN</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313523/pplx_project_search_images/de7dc8b099837112626cc19ea626984618445008.png" alt="San Fermín traditional attire" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313522/pplx_project_search_images/a0336b7ee1484e49548e0fec5cd569cec52317de.png" alt="Group in white and red" class="festival-image">
+            </div>
+            <img src="https://pplx-res.cloudinary.com/image/upload/v1762313522/pplx_project_search_images/5da62d92f4910eb17726d338ab70296b5f2975b1.png" alt="Street celebration" class="festival-image" style="max-height: 300px; object-fit: cover;">
+            <div class="info-box">
+                <span class="info-label">📍 Pamplona, Navarra | 📅 July 6-14</span>
+                <p class="info-text"><strong>¡Famoso 'Encierro' o Corrida de Toros!</strong> Desde 1591, valientes corren por las calles con toros. El festival incluye corridas, desfiles y celebraciones toda la noche.</p>
+                <p class="info-text english">Famous 'Encierro' or Running of the Bulls! Since 1591, brave souls run through streets with bulls. Includes bullfights, parades, and all-night celebrations.</p>
+                <p class="info-text"><strong>Ropa blanca con pañuelo rojo - ¡el atuendo tradicional de San Fermín!</strong> / <span class="english">White clothes with red scarf - the traditional San Fermín outfit!</span></p>
+            </div>
+        </div>
+
+        <!-- Page 6: La Noche de San Juan -->
+        <div class="page page-6" data-page="6">
+            <h2 class="festival-name" style="color: white;">🔥 LA NOCHE DE SAN JUAN</h2>
+            <div class="info-box">
+                <span class="info-label">📍 Throughout Spain | 📅 June 23</span>
+                <p class="info-text"><strong>Celebración del solsticio de verano</strong> mezclando tradiciones paganas y cristianas. Hogueras iluminan playas, la gente salta sobre llamas para la buena suerte, rituales de agua y fiestas toda la noche. ¡Una noche mágica!</p>
+                <p class="info-text english">Summer solstice celebration blending pagan and Christian traditions. Bonfires light up beaches, people jump over flames for good luck, water rituals and all-night parties. A magical night!</p>
+            </div>
+        </div>
+
+        <!-- Page 7: Fiesta de San Isidro -->
+        <div class="page page-7" data-page="7">
+            <h2 class="festival-name">🌾 FIESTA DE SAN ISIDRO</h2>
+            <div class="info-box">
+                <span class="info-label">📍 Madrid | 📅 May (around 15th)</span>
+                <p class="info-text"><strong>Celebración del santo patrón de Madrid</strong> con baile tradicional 'Chotis', peregrinación a la Ermita, conciertos y celebraciones callejeras. Celebración de la cultura y comunidad madrileña.</p>
+                <p class="info-text english">Madrid's patron saint celebration with traditional 'Chotis' dancing, pilgrimage to the Hermitage, concerts, and street celebrations. Celebration of Madrid culture and community.</p>
+            </div>
+        </div>
+
+        <!-- Page 8: Día de Muertos -->
+        <div class="page page-8" data-page="8">
+            <h1 class="section-title" style="color: white; border-color: rgba(255,255,255,0.5);">🌎 FESTIVALES DE LATINOAMÉRICA</h1>
+            <h2 class="festival-name" style="color: white;">💀 DÍA DE MUERTOS</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313557/pplx_project_search_images/f62bd4d926886eacbb38566ecbd1994c6faa74b8.png" alt="Colorful calavera" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1756690002/pplx_project_search_images/dee3bab9d0b379b344200f26e98aa2a0c2a7dd2d.png" alt="Altar with offerings" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Mexico | 📅 November 1-2</span>
+                <p class="info-text"><strong>Antigua tradición</strong> honrando a los difuntos, mezclando creencias aztecas y católicas. Las familias construyen altares ornamentados con calaveras de azúcar, flores de cempasúchil y pan de muertos. Una hermosa celebración de la vida y el recuerdo.</p>
+                <p class="info-text english">Ancient tradition honoring the deceased, blending Aztec and Catholic beliefs. Families build ornate altars with marigolds, sugar skulls, and 'pan de muertos' bread. A beautiful celebration of life and remembrance.</p>
+                <p class="info-text"><strong>¡La Catrina representa el festival en todo el mundo!</strong> / <span class="english">La Catrina icon represents the festival worldwide!</span></p>
+            </div>
+        </div>
+
+        <!-- Page 9: Carnaval de Brasil -->
+        <div class="page page-9" data-page="9">
+            <h2 class="festival-name">🎊 CARNAVAL BRASIL</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313557/pplx_project_search_images/006cc2f4c4444269ebf414eb320f9dad94a46b95.png" alt="Samba dancer on float" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1757462521/pplx_project_search_images/1328554b338ce35066485fb8172b0d69b3378d57.png" alt="Carnival dancer in blue" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1754766040/pplx_project_search_images/172e5b00877f2de409290e2ad8a9b26b2103adf4.png" alt="Elaborate dancers" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1754766040/pplx_project_search_images/fb70a685a0a6b07fec2d4a5633786583369d99e2.png" alt="Samba dancer close-up" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Rio de Janeiro | 📅 Before Ash Wednesday (Feb/Mar)</span>
+                <p class="info-text"><strong>¡El carnaval más grande del mundo!</strong> Las escuelas de samba compiten con increíbles carrozas, bailarines en trajes elaborados de plumas y música explosiva. Desde 1723, es una fiesta sin parar de música, danza y cultura brasileña.</p>
+                <p class="info-text english">World's largest carnival! Samba schools compete with incredible floats, dancers in elaborate feathered costumes, and explosive music. Since 1723, it's a non-stop party of music, dance, and Brazilian culture.</p>
+                <p class="info-text"><strong>¡Más de 2 millones de espectadores asisten cada año!</strong> / <span class="english">Over 2 million spectators attend each year!</span></p>
+            </div>
+        </div>
+
+        <!-- Page 10: Inti Raymi -->
+        <div class="page page-10" data-page="10">
+            <h2 class="festival-name">☀️ INTI RAYMI</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1757032411/pplx_project_search_images/d7d9f3aa70b611ea29c91689806c479ef72717ea.png" alt="Inca ceremony costumes" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313557/pplx_project_search_images/1bf195ba68ca3c307a823893678a2827d3a5cfbf.png" alt="Large ceremony with crowds" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Cusco, Peru | 📅 June 24</span>
+                <p class="info-text"><strong>Festival Sagrado del Sol Inca</strong> celebrando el solsticio de invierno y el dios del sol. Ceremonias elaboradas, procesiones y rituales en Sacsayhuamán. Música tradicional quechua, danza y antiguas prácticas espirituales incas.</p>
+                <p class="info-text english">Sacred Incan Sun Festival celebrating the winter solstice and the sun god. Elaborate ceremonies, processions, and rituals at Sacsayhuamán. Traditional Quechua music, dancing, and ancient Incan spiritual practices.</p>
+            </div>
+        </div>
+
+        <!-- Page 11: Fiesta de la Candelaria -->
+        <div class="page page-11" data-page="11">
+            <h2 class="festival-name">🕯️ FIESTA DE LA CANDELARIA</h2>
+            <div class="info-box">
+                <span class="info-label">📍 Ubicación / Location:</span>
+                <p class="info-text">Puno, Perú (orillas del Lago Titicaca) / Puno, Peru (shores of Lake Titicaca)</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">📅 Fecha / Date:</span>
+                <p class="info-text">1-13 de febrero / February 1-13</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">📜 Historia / History:</span>
+                <p class="info-text">Desde 1781, esta festividad sincretiza la fe católica (Virgen de la Candelaria) con las tradiciones andinas (culto a la Pachamama - Madre Tierra). Patrimonio Cultural Inmaterial de la UNESCO desde 2014.</p>
+                <p class="info-text english">Since 1781, this festival syncretizes Catholic faith (Virgin of Candelaria) with Andean traditions (worship of Pachamama - Mother Earth). UNESCO Intangible Cultural Heritage since 2014.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">🎉 Tradiciones / Traditions:</span>
+                <ul>
+                    <li>Más de 40,000 bailarines y 9,000 músicos / Over 40,000 dancers and 9,000 musicians</li>
+                    <li>Trajes de luces elaborados que pesan hasta 40 kg / Elaborate costumes of lights weighing up to 40 kg</li>
+                    <li>70 danzas tradicionales diferentes / 70 different traditional dances</li>
+                    <li>Procesión de la Virgen / Virgin's procession</li>
+                    <li>Competencias de danza folclórica / Folk dance competitions</li>
+                    <li>Tradiciones aymara y quechua / Aymara and Quechua traditions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Page 12: Carnaval de Oruro -->
+        <div class="page page-12" data-page="12">
+            <h2 class="festival-name" style="color: white;">😈 CARNAVAL DE ORURO</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1758798414/pplx_project_search_images/3e0d34050daf48e3768c8632c9d84addd321fba5.png" alt="Diablada mask" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313572/pplx_project_search_images/434cdbf40eb860d9f6a32c3495ffce598bd1a903.png" alt="Elaborate Diablada costume" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1757614298/pplx_project_search_images/0517c67361b40963ed796a5457a30d6146bf051a.png" alt="Two Diablada dancers" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Oruro, Bolivia | 📅 10 days before Ash Wednesday</span>
+                <p class="info-text"><strong>¡Obra Maestra del Patrimonio UNESCO!</strong> 10 días de celebración con 28,000+ bailarines. La 'Diablada' (Danza del Diablo) es el punto culminante, con máscaras elaboradas, trajes y representación del bien vs. el mal. Antiguas tradiciones indígenas se encuentran con celebración moderna.</p>
+                <p class="info-text english">UNESCO Cultural Masterpiece! 10 days of celebration with 28,000+ dancers. The 'Diablada' (Devil's Dance) is the highlight, featuring elaborate masks, costumes, and representation of good vs. evil. Ancient indigenous traditions meet modern celebration.</p>
+                <p class="info-text"><strong>¡Las máscaras son verdaderas obras de arte, tardando meses en crearse!</strong> / <span class="english">The masks are true works of art, taking months to create!</span></p>
+            </div>
+        </div>
+
+        <!-- Page 13: Feria de las Flores -->
+        <div class="page page-13" data-page="13">
+            <h2 class="festival-name">🌸 FERIA DE LAS FLORES</h2>
+            <div class="image-grid">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313573/pplx_project_search_images/ce7bef73aa42ba1188f0312bdac569296b977e4b.png" alt="Flower arrangements" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762071541/pplx_project_search_images/28b8f022f4cbad95a2968b0f03696c0d371bc509.png" alt="Flower parade" class="festival-image">
+                <img src="https://i2.wp.com/goeatgive.com/wp-content/uploads/2019/09/IMG_8139.jpg?fit=1024%2C768&ssl=1" alt="Silleteros with flowers" class="festival-image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762313572/pplx_project_search_images/3a36d66dcba3383cc67b2bf17d8cab95f4212594.png" alt="Colorful parade" class="festival-image">
+            </div>
+            <div class="info-box">
+                <span class="info-label">📍 Medellín, Colombia | 📅 Early August (10 days)</span>
+                <p class="info-text"><strong>¡Festival de Flores celebrando la cultura floral colombiana!</strong> El famoso desfile 'Silleteros' presenta lugareños cargando arreglos florales masivos en sus espaldas. Música, conciertos y coloridas exhibiciones celebran la belleza y tradición de Medellín.</p>
+                <p class="info-text english">Festival of Flowers celebrating Colombian floral culture! The famous 'Silleteros' parade features locals carrying massive flower arrangements on their backs. Music, concerts, and colorful displays celebrate Medellín's beauty and tradition.</p>
+                <p class="info-text"><strong>¡Los silleteros son el corazón del festival!</strong> / <span class="english">The silleteros are the heart of the festival!</span></p>
+            </div>
+        </div>
+
+        <!-- Page 14: Festas da Guia -->
+        <div class="page page-14" data-page="14">
+            <h1 class="section-title">🇵🇹 CULTURA GUIA / GUIA CULTURE</h1>
+            <h2 class="festival-name">⛪ FESTAS DA GUIA</h2>
+            <div class="info-box">
+                <span class="info-label">📍 Albufeira, Algarve, Portugal | 📅 August 30-31</span>
+                <p class="info-text"><strong>Celebración portuguesa local</strong> honrando a Nuestra Señora de Guía y San Luis. Misas religiosas y procesiones se mezclan con conciertos de música y cocina regional tradicional. Reunión comunitaria celebrando tradiciones y fe locales.</p>
+                <p class="info-text english">Local Portuguese celebration honoring Our Lady of Guia and Saint Louis. Religious masses and processions blend with music concerts and traditional regional cuisine. Community gathering celebrating local traditions and faith.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">🎶 Tradiciones del Festival / Festival Traditions</span>
+                <p class="info-text">El festival presenta música folclórica tradicional del Algarve, artesanos locales que exhiben artesanías tradicionales y fuegos artificiales. ¡Entrada gratuita a la mayoría de eventos en el Centro Deportivo!</p>
+                <p class="info-text english">The festival features traditional Algarve folk music performances, local artisans showcasing traditional crafts, and fireworks. Free admission to most events at the Sports Center!</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">🍴 Cultura Gastronómica / Food Culture</span>
+                <p class="info-text">La comida tradicional del Algarve es central, incluyendo 'caldeirada' (estofado de pescado) y mariscos frescos. Los platos locales se han transmitido por generaciones.</p>
+                <p class="info-text english">Traditional Algarve food is central, including 'caldeirada' (fish stew) and fresh seafood. Local dishes have been passed down through generations.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">⛪ Significado Espiritual / Spiritual Significance</span>
+                <p class="info-text">La significancia espiritual se combina con celebraciones festivas, creando una mezcla única de reverencia y alegría. Esta celebración une a la comunidad para honrar a sus santos patronos mientras disfrutan de música, danza y delicias culinarias.</p>
+                <p class="info-text english">The spiritual significance combines with festive celebrations creating a unique blend of reverence and joy. This celebration brings together the community to honor their patron saints while enjoying music, dancing, and culinary delights.</p>
+            </div>
+        </div>
+
+        <!-- Page 15: Guia Traditions & Conclusion -->
+        <div class="page page-15" data-page="15">
+            <h1 class="page-title">¡Celebra la Diversidad! / Celebrate Diversity!</h1>
+            <h2 class="section-title" style="color: white; border-color: rgba(255,255,255,0.5);">🏡 Tradiciones Guia / Guia Traditions</h2>
+            <div class="info-box">
+                <span class="info-label">🌾 Herencia Agrícola y Marítima / Agricultural &amp; Maritime Heritage</span>
+                <p class="info-text">La región de Guia mantiene fuertes lazos con su herencia agrícola y marítima. Los festivales tradicionales reflejan los valores comunitarios de familia, espiritualidad y celebración.</p>
+                <p class="info-text english">The Guia region maintains strong ties to its agricultural and maritime heritage. Traditional festivals reflect the community's values of family, spirituality, and celebration.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">🍴 Platos Locales / Local Dishes</span>
+                <p class="info-text">Platos locales como 'caldeirada' (estofado de pescado) y mariscos frescos son centrales en las comidas festivas. La música, danza y tradiciones folclóricas se han transmitido por generaciones.</p>
+                <p class="info-text english">Local dishes like 'caldeirada' (fish stew) and fresh seafood are central to festival meals. Music, dance, and folk traditions have been passed down through generations.</p>
+            </div>
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h2 class="section-title" style="color: white; border-color: rgba(255,255,255,0.5);">🌟 Conclusión / Conclusion</h2>
+                <p class="intro-text"><strong>De las batallas de tomates en España al samba en Brasil, del culto al sol en Perú a los desfiles de flores en Colombia, y las sagradas tradiciones de Guia</strong> - estos festivales representan el corazón de sus culturas.</p>
+                <p class="intro-text english">From tomato fights in Spain to samba in Brazil, from sun worship in Peru to flower parades in Colombia, and the sacred traditions of Guia - these festivals represent the heart of their cultures.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">🤝 Unidad a Través de la Diversidad / Unity Through Diversity</span>
+                <p class="info-text">Cada celebración cuenta una historia de tradición, comunidad y alegría. A través de comida, música, danza y espiritualidad, millones de personas se conectan con su herencia y entre sí.</p>
+                <p class="info-text english">Each celebration tells a story of tradition, community, and joy. Through food, music, dance, and spirituality, millions of people connect with their heritage and each other.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-label">✨ ¿Celebrarás con ellos? / Will You Celebrate With Them?</span>
+                <p class="info-text">Estos festivales son prueba viviente de que, a pesar de nuestras diferencias, todos celebramos lo que nos hace humanos: familia, gratitud, arte y comunidad.</p>
+                <p class="info-text english">These festivals are living proof that despite our differences, we all celebrate what makes us human: family, gratitude, art, and community.</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <div style="font-size: 56px; margin-bottom: 15px;">🎊🎭🎉💃🕺🎨🌺</div>
+                <p style="font-size: 20px; font-weight: 600; color: white;">¡Gracias por este viaje cultural! / Thank you for this cultural journey!</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changePage(-1)">← Anterior / Previous</button>
+            <span class="page-counter" id="pageCounter">Página 1 de 15</span>
+            <button class="nav-button" id="nextBtn" onclick="changePage(1)">Siguiente / Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 15;
+
+        function showPage(pageNumber) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show current page
+            const currentPageElement = document.querySelector(`[data-page="${pageNumber}"]`);
+            if (currentPageElement) {
+                currentPageElement.classList.add('active');
+            }
+            
+            // Update page counter
+            document.getElementById('pageCounter').textContent = `Página ${pageNumber} de ${totalPages} / Page ${pageNumber} of ${totalPages}`;
+            
+            // Scroll booklet container to top
+            const container = document.querySelector('.booklet-container');
+            if (container) {
+                container.scrollTop = 0;
+            }
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = pageNumber === 1;
+            document.getElementById('nextBtn').disabled = pageNumber === totalPages;
+            
+            // Scroll to top of window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                showPage(currentPage);
+            }
+        }
+
+        // Initialize
+        showPage(currentPage);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changePage(-1);
+            } else if (event.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+    </script>
+</body>
+</html>
